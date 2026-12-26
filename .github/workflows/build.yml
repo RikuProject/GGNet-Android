@@ -1,0 +1,43 @@
+name: Build GGNet APK
+
+on:
+  push:
+    branches: [ main ]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Скачивание твоего кода
+        uses: actions/checkout@v4
+
+      - name: Установка Java 17
+        uses: actions/setup-java@v4
+        with:
+          java-version: '17'
+          distribution: 'temurin'
+
+      - name: Установка движка Axmol (Cocos2d-x)
+        run: |
+          git clone --depth 1 https://github.com /home/runner/axmol
+          echo "AXMOL_ROOT=/home/runner/axmol" >> $GITHUB_ENV
+
+      - name: Настройка Android SDK и NDK
+        uses: android-actions/setup-android@v3
+
+      - name: Установка NDK и CMake
+        run: sdkmanager "ndk;26.1.10909125" "cmake;3.22.1"
+
+      - name: Сборка APK
+        working-directory: proj.android
+        run: |
+          gradle wrapper --gradle-version 8.5
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Выгрузка готового APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: GGNet-APK
+          path: proj.android/app/build/outputs/apk/debug/app-debug.apk
