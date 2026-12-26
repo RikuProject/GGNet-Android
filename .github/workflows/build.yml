@@ -18,9 +18,11 @@ jobs:
           java-version: '17'
           distribution: 'temurin'
 
-      - name: Установка движка Axmol (Cocos2d-x)
+      - name: Установка движка Axmol
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          git clone --depth 1 https://github.com/home/runner/axmol
+          gh repo clone axmolengine/axmol /home/runner/axmol -- --depth 1
           echo "AXMOL_ROOT=/home/runner/axmol" >> $GITHUB_ENV
 
       - name: Настройка Android SDK и NDK
