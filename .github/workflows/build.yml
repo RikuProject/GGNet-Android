@@ -20,7 +20,7 @@ jobs:
 
       - name: Установка движка Axmol (Cocos2d-x)
         run: |
-          git clone --depth 1 https://github.com /home/runner/axmol
+          git clone --depth 1 https://github.com/home/runner/axmol
           echo "AXMOL_ROOT=/home/runner/axmol" >> $GITHUB_ENV
 
       - name: Настройка Android SDK и NDK
